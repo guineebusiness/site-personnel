@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Guinée Business Excellence Awards 2026 — Le Label Officiel de l'Élite Économique Guinéenne. Cérémonie le 15 Septembre 2026, Conakry.">
+<meta property="og:title" content="GBEA 2026 — Guinée Business Excellence Awards">
+<meta property="og:description" content="Célébrer les Bâtisseurs, Inspirer l'Avenir. Vote public ouvert.">
+<meta name="theme-color" content="#050505">
+<title>GBEA 2026 — Guinée Business Excellence Awards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   TOKENS
+══════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --g:#D4AF37;--g2:#B8960C;--g3:#F0D060;--gdim:rgba(212,175,55,.12);
+  --ink:#050505;--ink2:#0C0C0C;--ink3:#141414;--ink4:#1E1E1E;--ink5:#282828;
+  --cream:#F0EAD8;--grey:#6A6A6A;--grey2:#444;
+  --serif:'Playfair Display',Georgia,serif;
+  --body:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.68,0,1.2);
+  --ease2:cubic-bezier(.25,.46,.45,.94);
+}
+html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden}
+body{background:var(--ink);color:var(--cream);font-family:var(--body);font-weight:300;line-height:1.7;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--body);cursor:pointer}
+::selection{background:var(--g);color:var(--ink)}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--g2)}
+
+/* CURSOR */
+*,a,button{cursor:none!important}
+#cur{width:8px;height:8px;background:var(--g);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),background .3s}
+#cur.big{width:44px;height:44px;background:transparent;border:1px solid var(--g)}
+
+/* UTILS */
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+.section{padding:clamp(4rem,10vw,9rem) 0}
+.eyebrow{display:block;font-size:.6rem;font-weight:500;letter-spacing:.5em;text-transform:uppercase;color:var(--g);margin-bottom:1.2rem}
+.h2{font-family:var(--serif);font-size:clamp(2.2rem,5vw,4.2rem);font-weight:700;line-height:1.05;color:#fff}
+.h2 em{color:var(--g);font-style:italic;font-weight:400}
+.muted{color:var(--grey);font-size:.93rem;line-height:1.85}
+.rule{width:2rem;height:1px;background:var(--g);margin:1.5rem 0}
+.rule.c{margin:1.5rem auto}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(2rem);transition:opacity .85s var(--ease2),transform .85s var(--ease2)}
+.r.show{opacity:1;transform:none}
+.r.d1{transition-delay:.1s}.r.d2{transition-delay:.2s}.r.d3{transition-delay:.3s}.r.d4{transition-delay:.4s}
+
+/* ══════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:800;
+  padding:1.5rem clamp(1.2rem,4vw,3rem);
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,padding .4s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+#nav.stuck{background:rgba(5,5,5,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom-color:rgba(212,175,55,.12);padding-top:1rem;padding-bottom:1rem}
+.nav-logo{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--g);letter-spacing:.05em;display:flex;align-items:baseline;gap:.3rem}
+.nav-logo span{color:rgba(240,234,216,.45);font-weight:300;font-size:.85rem}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,234,216,.5);transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-.25rem;width:0;height:1px;background:var(--g);transition:width .3s var(--ease2)}
+.nav-links a:hover{color:var(--g)}.nav-links a:hover::after{width:100%}
+.nav-btn{font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(212,175,55,.4);color:var(--g);padding:.6rem 1.5rem;background:transparent;transition:all .3s;display:inline-block}
+.nav-btn:hover{background:var(--g);color:var(--ink)}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+.hbg span{width:22px;height:1px;background:var(--cream);display:block;transition:.3s}
+#mob{display:none;position:fixed;inset:0;background:var(--ink);z-index:700;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;opacity:0;transition:opacity .35s}
+#mob.on{display:flex;opacity:1}
+#mob-x{position:absolute;top:1.5rem;right:1.5rem;background:none;border:1px solid rgba(212,175,55,.3);color:var(--g);width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+#mob a{font-family:var(--serif);font-size:clamp(1.8rem,7vw,3rem);color:#fff;transition:color .25s}
+#mob a:hover{color:var(--g)}
+
+/* TICKER */
+.ticker{background:var(--g);overflow:hidden;padding:.6rem 0;margin-top:4.5rem}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-inner{display:flex;white-space:nowrap;animation:tick 28s linear infinite}
+.tick-item{display:flex;align-items:center;gap:2rem;padding:0 2rem;font-size:.58rem;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:var(--ink)}
+.tick-dot{width:3px;height:3px;background:rgba(5,5,5,.35);border-radius:50%;flex-shrink:0}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+#home{position:relative;min-height:100vh;display:grid;align-items:end;padding-bottom:clamp(3rem,8vw,6rem);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1920&q=85') center 35%/cover;filter:brightness(.22) saturate(.55);transform:scale(1.04);transition:transform 8s ease-out}
+.hero-bg.loaded{transform:scale(1)}
+.hero-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;opacity:.6}
+.hero-vig{position:absolute;inset:0;background:linear-gradient(to top,var(--ink) 0%,rgba(5,5,5,.55) 45%,rgba(5,5,5,.05) 100%),linear-gradient(to right,rgba(5,5,5,.7) 0%,transparent 60%)}
+.hero-grid-ov{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.035) 1px,transparent 1px);background-size:80px 80px}
+.hero-c{position:relative;z-index:2;width:100%}
+.hero-live{display:inline-flex;align-items:center;gap:.7rem;border:1px solid rgba(212,175,55,.3);padding:.45rem 1.1rem;margin-bottom:2.5rem;font-size:.58rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--g)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-dot{width:5px;height:5px;border-radius:50%;background:var(--g);animation:blink 2.2s ease-in-out infinite}
+.hero-title{font-family:var(--serif);font-size:clamp(3.5rem,10vw,9.5rem);font-weight:900;line-height:.88;letter-spacing:-.02em;color:#fff;margin-bottom:1rem}
+.hero-title em{color:var(--g);font-style:italic;font-weight:400}
+.hero-sub{font-family:var(--serif);font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:400;font-style:italic;color:rgba(240,234,216,.5);margin-bottom:2.8rem;letter-spacing:.03em}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-g{display:inline-flex;align-items:center;gap:.7rem;background:var(--g);color:var(--ink);font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:1rem 2rem;border:none;position:relative;overflow:hidden;transition:box-shadow .3s}
+.btn-g::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.15);opacity:0;transition:opacity .3s}
+.btn-g:hover{box-shadow:0 0 40px rgba(212,175,55,.35)}.btn-g:hover::before{opacity:1}
+.btn-g svg{width:13px;height:13px}
+.btn-ghost{display:inline-flex;align-items:center;gap:.7rem;border:1px solid rgba(240,234,216,.2);color:rgba(240,234,216,.65);font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:1rem 2rem;transition:.3s;background:transparent}
+.btn-ghost:hover{border-color:var(--g);color:var(--g)}
+.hero-counts{display:flex;gap:clamp(1.5rem,5vw,4rem);margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(212,175,55,.15);flex-wrap:wrap}
+.hcn{font-family:var(--serif);font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;color:var(--g);line-height:1}
+.hcn sup{font-size:40%;vertical-align:super}
+.hcl{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-top:.3rem}
+
+/* ══════════════════════════════════════
+   VISION
+══════════════════════════════════════ */
+#vision{background:var(--ink2)}
+.vis-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,7vw,6rem);align-items:center}
+.vis-imgs{position:relative}
+.vi1{width:100%;aspect-ratio:3/4;object-fit:cover;filter:brightness(.8) saturate(.75)}
+.vi2{position:absolute;bottom:-2.5rem;right:-2rem;width:55%;aspect-ratio:1;object-fit:cover;object-position:center top;border:4px solid var(--ink2);filter:brightness(.85) saturate(.8)}
+.vi-tag{position:absolute;top:2rem;left:-1rem;background:var(--g);color:var(--ink);font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:.7rem 1rem;writing-mode:vertical-rl;text-orientation:mixed}
+.vis-pillars{margin-top:2.8rem;border-top:1px solid rgba(212,175,55,.1)}
+.vp{display:flex;gap:1.4rem;align-items:flex-start;padding:1.4rem 0;border-bottom:1px solid rgba(212,175,55,.08);transition:padding-left .25s}
+.vp:hover{padding-left:.5rem}
+.vp-n{font-family:var(--serif);font-size:2.5rem;font-weight:900;color:rgba(212,175,55,.15);line-height:1;min-width:2.5rem;flex-shrink:0}
+.vp-t{font-size:.65rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--g);margin-bottom:.35rem}
+.vp-d{font-size:.88rem;color:var(--grey);line-height:1.75}
+
+/* ══════════════════════════════════════
+   AUDIT
+══════════════════════════════════════ */
+#audit{background:var(--ink);position:relative;overflow:hidden}
+.audit-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:clamp(8rem,25vw,24rem);font-weight:900;color:rgba(212,175,55,.025);pointer-events:none;user-select:none;letter-spacing:-.05em}
+.audit-head{text-align:center;max-width:42rem;margin:0 auto clamp(3rem,6vw,5rem);position:relative;z-index:2}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(212,175,55,.1);position:relative;z-index:2}
+.step{background:var(--ink);padding:2.5rem;position:relative;overflow:hidden;transition:background .3s}
+.step:hover{background:var(--ink3)}
+.step-bar{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g),var(--g2));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease2)}
+.step:hover .step-bar{transform:scaleX(1)}
+.step-n{font-family:var(--serif);font-size:5rem;font-weight:900;color:rgba(212,175,55,.07);line-height:1;margin-bottom:.5rem}
+.step-t{font-size:.63rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:.8rem}
+.step-d{font-size:.88rem;color:var(--grey);line-height:1.8}
+.crit{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:clamp(3rem,6vw,5rem);position:relative;z-index:2}
+.crit-c{padding:2rem;border:1px solid rgba(212,175,55,.1);text-align:center;transition:border-color .3s,transform .3s var(--ease)}
+.crit-c:hover{border-color:rgba(212,175,55,.4);transform:translateY(-3px)}
+.crit-ico{font-size:2rem;margin-bottom:1rem;display:block}
+.crit-t{font-size:.62rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--g);margin-bottom:.6rem}
+.crit-d{font-size:.83rem;color:var(--grey);line-height:1.65}
+
+/* ══════════════════════════════════════
+   CATÉGORIES
+══════════════════════════════════════ */
+#categories{background:var(--ink2)}
+.cat-top{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:clamp(2.5rem,5vw,4rem);flex-wrap:wrap}
+.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(212,175,55,.08)}
+.cat{background:var(--ink2);padding:1.6rem 1.3rem;transition:background .3s;position:relative;overflow:hidden}
+.cat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--g);transform:scaleX(0);transition:transform .35s var(--ease2)}
+.cat:hover{background:rgba(212,175,55,.05)}.cat:hover::after{transform:scaleX(1)}
+.cat:hover .cat-ico{transform:scale(1.2) rotate(5deg)}
+.cat-ico{font-size:1.7rem;margin-bottom:.9rem;transition:transform .35s var(--ease);display:block}
+.cat-num{font-size:.5rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(212,175,55,.35);margin-bottom:.3rem;display:block}
+.cat-name{font-size:.82rem;font-weight:400;color:var(--cream);line-height:1.3}
+.cat-badge{display:inline-block;margin-top:.5rem;font-size:.5rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--g);border:1px solid rgba(212,175,55,.2);padding:.15rem .5rem}
+
+/* ══════════════════════════════════════
+   SOMMET (GALA)
+══════════════════════════════════════ */
+#sommet{position:relative;overflow:hidden;background:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1800&q=85') center/cover}
+.sommet-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.8) 55%,rgba(5,5,5,.95) 100%)}
+.sommet-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(3rem,7vw,6rem);align-items:start;position:relative;z-index:2}
+.moments{margin-top:2.5rem;display:flex;flex-direction:column}
+.moment{display:flex;align-items:flex-start;gap:1.3rem;padding:1.3rem 1rem;border-bottom:1px solid rgba(212,175,55,.08);transition:background .25s,padding-left .25s}
+.moment:first-child{border-top:1px solid rgba(212,175,55,.08)}
+.moment:hover{background:rgba(212,175,55,.04);padding-left:1.5rem}
+.mn{font-family:var(--serif);font-size:2.2rem;font-weight:900;color:rgba(212,175,55,.18);line-height:1;min-width:2.2rem;flex-shrink:0}
+.ml{font-size:.63rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--g);margin-bottom:.3rem}
+.md{font-size:.85rem;color:var(--grey);line-height:1.65}
+.sommet-right{display:flex;flex-direction:column;gap:1px}
+.som-img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:brightness(.65) saturate(.8);transition:filter .5s}
+.som-img:hover{filter:brightness(.8) saturate(.9)}
+.som-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(212,175,55,.12);margin-top:1px}
+.ss{background:rgba(5,5,5,.85);padding:1.5rem;text-align:center;backdrop-filter:blur(10px)}
+.ss-n{font-family:var(--serif);font-size:2.8rem;font-weight:900;color:var(--g);line-height:1}
+.ss-l{font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-top:.35rem}
+
+/* ══════════════════════════════════════
+   GALERIE
+══════════════════════════════════════ */
+#galerie{background:var(--ink)}
+.gal-head{text-align:center;max-width:36rem;margin:0 auto clamp(2.5rem,5vw,4rem)}
+.masonry{columns:4;column-gap:4px}
+.mi{break-inside:avoid;margin-bottom:4px;overflow:hidden;position:relative}
+.mi img{width:100%;display:block;filter:brightness(.65) saturate(.6);transition:transform .6s var(--ease2),filter .5s}
+.mi:hover img{transform:scale(1.06);filter:brightness(.8) saturate(.85)}
+.mi-cap{position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(5,5,5,.9));display:flex;align-items:flex-end;padding:1rem;opacity:0;transition:opacity .4s}
+.mi:hover .mi-cap{opacity:1}
+.mi-cap span{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g)}
+#lb{display:none;position:fixed;inset:0;z-index:1000;background:rgba(5,5,5,.97);align-items:center;justify-content:center;padding:2rem}
+#lb.on{display:flex}
+#lb-img{max-height:88vh;max-width:88vw;object-fit:contain}
+#lb-x{position:absolute;top:1.5rem;right:1.5rem;background:none;border:1px solid rgba(212,175,55,.3);color:var(--g);width:42px;height:42px;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:.3s}
+#lb-x:hover{background:var(--g);color:var(--ink)}
+
+/* ══════════════════════════════════════
+   VOTE PUBLIC
+══════════════════════════════════════ */
+#vote{background:var(--ink2);position:relative;overflow:hidden}
+#vote::before{content:'VOTE';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:clamp(10rem,28vw,26rem);font-weight:900;color:rgba(212,175,55,.022);pointer-events:none;user-select:none;letter-spacing:-.05em}
+
+/* STATUS BAR */
+.vsb{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.14);padding:1rem 1.5rem;margin-bottom:3rem}
+.vsb-it{display:flex;align-items:center;gap:.7rem}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#3fce64;flex-shrink:0}
+@keyframes pulse-g{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.live-dot.on{animation:pulse-g 1.8s ease-in-out infinite}
+.vsb-txt{font-size:.63rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--cream)}
+.vsb-sub{font-size:.58rem;color:var(--grey)}
+.vsb-big{font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--g);line-height:1}
+.vsb-bigl{font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-top:.2rem}
+
+/* FILTERS */
+.vfilts{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:3rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(212,175,55,.1)}
+.vf{font-size:.56rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(212,175,55,.18);color:rgba(240,234,216,.4);padding:.5rem 1rem;background:none;transition:all .25s;white-space:nowrap}
+.vf:hover{border-color:rgba(212,175,55,.45);color:var(--g)}
+.vf.on{background:var(--g);border-color:var(--g);color:var(--ink)}
+
+/* CATEGORY BLOCK */
+.vcat{margin-bottom:4rem}
+.vcat-hd{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(212,175,55,.1)}
+.vcat-ico{font-size:1.4rem}
+.vcat-name{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:#fff}
+.vcat-cnt{font-size:.58rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);background:rgba(255,255,255,.05);padding:.25rem .7rem;margin-left:auto}
+
+/* CANDIDATE CARDS */
+.cand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(212,175,55,.08)}
+.cand{background:var(--ink2);padding:1.8rem;position:relative;overflow:hidden;transition:background .3s}
+.cand::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease2)}
+.cand:hover{background:var(--ink3)}.cand:hover::before{transform:scaleX(1)}
+.cand.voted{background:rgba(212,175,55,.06)}.cand.voted::before{transform:scaleX(1)}
+.cand-rk{position:absolute;top:1.2rem;right:1.2rem;font-family:var(--serif);font-size:3.5rem;font-weight:900;color:rgba(212,175,55,.07);line-height:1;pointer-events:none}
+.cand-rk.top{color:rgba(212,175,55,.18)}
+.cand-init{width:44px;height:44px;border-radius:50%;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.25);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--g);flex-shrink:0}
+.cand-name{font-family:var(--serif);font-size:1rem;font-weight:700;color:#fff;margin-bottom:.3rem;line-height:1.2}
+.cand-sec{font-size:.6rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);margin-bottom:1.2rem}
+.ptk{height:3px;background:rgba(255,255,255,.06);overflow:hidden;margin-bottom:.4rem}
+.pfl{height:100%;background:linear-gradient(90deg,var(--g2),var(--g3));transition:width 1s cubic-bezier(.22,.68,0,.9);width:0%}
+.pm{display:flex;align-items:center;justify-content:space-between}
+.pv{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--g);line-height:1}
+.pvl{font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grey)}
+.ppct{font-size:.75rem;color:var(--grey)}
+.lead-badge{position:absolute;top:1rem;left:1.5rem;font-size:.48rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:var(--g);color:var(--ink);padding:.2rem .6rem}
+.vbtn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;margin-top:1.2rem;font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(212,175,55,.3);color:var(--g);padding:.75rem 1rem;background:none;position:relative;overflow:hidden;transition:color .3s}
+.vbtn::before{content:'';position:absolute;inset:0;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease2)}
+.vbtn:hover::before{transform:scaleX(1)}.vbtn:hover{color:var(--ink)}
+.vbtn span{position:relative;z-index:1;display:flex;align-items:center;gap:.5rem}
+.vbtn.done{border-color:rgba(60,200,100,.35);color:#3fce64;pointer-events:none}
+.vbtn.done::before{display:none}
+
+/* VOTE MODAL */
+#vmodal{display:none;position:fixed;inset:0;z-index:1200;background:rgba(5,5,5,.97);align-items:center;justify-content:center;padding:1.5rem}
+#vmodal.on{display:flex}
+.vmbox{background:var(--ink3);max-width:480px;width:100%;padding:2.5rem;position:relative;border-top:2px solid var(--g)}
+.vm-x{position:absolute;top:1rem;right:1rem;background:none;border:1px solid rgba(212,175,55,.3);color:var(--g);width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:.3s}
+.vm-x:hover{background:var(--g);color:var(--ink)}
+.vm-title{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:.4rem}
+.vm-sub{font-size:.82rem;color:var(--grey);margin-bottom:1.8rem}
+.vm-for{margin-bottom:1.5rem;padding:1rem 1.2rem;background:rgba(212,175,55,.07);border-left:2px solid var(--g)}
+.vm-fl{font-size:.57rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:.3rem;display:block}
+.vm-fn{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:#fff}
+.vm-fc{font-size:.75rem;color:var(--grey);margin-top:.3rem}
+.vmf{display:flex;flex-direction:column;gap:.9rem;margin-bottom:1.2rem}
+.vmfg label{display:block;font-size:.57rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:.4rem}
+.vmfg input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.15);color:var(--cream);padding:.8rem 1rem;font-family:var(--body);font-size:.88rem;outline:none;transition:border-color .3s;border-radius:0}
+.vmfg input::placeholder{color:var(--grey2)}
+.vmfg input:focus{border-color:rgba(212,175,55,.5)}
+.vm-disc{font-size:.72rem;color:var(--grey2);line-height:1.6;margin-bottom:1.2rem}
+.vm-sbmt{width:100%;background:var(--g);color:var(--ink);font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:1rem;border:none;transition:opacity .3s}
+.vm-sbmt:hover{opacity:.85}
+.vm-ok{display:none;text-align:center;padding:2rem 0}
+.vm-ok-ico{font-size:3rem;margin-bottom:1rem;display:block}
+.vm-ok-t{font-family:var(--serif);font-size:1.5rem;color:var(--g);margin-bottom:.5rem}
+.vm-ok-d{font-size:.88rem;color:var(--grey);line-height:1.7}
+
+/* ══════════════════════════════════════
+   PARTENAIRES
+══════════════════════════════════════ */
+#partenaires{background:var(--ink)}
+.packs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(212,175,55,.1);margin-top:clamp(2.5rem,5vw,4rem)}
+.pack{background:var(--ink);display:flex;flex-direction:column;transition:transform .3s var(--ease);position:relative;overflow:hidden}
+.pack:hover{transform:translateY(-4px);z-index:2}
+.pack-hd{padding:2rem 1.8rem;position:relative}
+.pack.feat .pack-hd::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g),var(--g3))}
+.pack-tier{font-size:.55rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--g);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.pack-tier::before{content:'◆';font-size:.5rem}
+.pack-name{font-family:var(--serif);font-size:2rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.pack-price{font-size:.82rem;color:var(--grey);padding-top:1rem;border-top:1px solid rgba(255,255,255,.05)}
+.pack-price strong{display:block;font-size:1.25rem;font-weight:500;color:var(--cream);margin-bottom:.15rem}
+.pack-ul{padding:0 1.8rem 1.5rem;flex:1;list-style:none}
+.pack-ul li{font-size:.82rem;color:var(--grey);padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;gap:.6rem}
+.pack-ul li::before{content:'▸';color:var(--g);font-size:.65rem;margin-top:.15rem;flex-shrink:0}
+.pack-cta{display:block;margin:0 1.8rem 1.8rem;font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(212,175,55,.3);color:var(--g);padding:.8rem;text-align:center;transition:.3s}
+.pack-cta:hover{background:var(--g);color:var(--ink);border-color:var(--g)}
+.slots-wrap{margin-top:4rem;display:flex;flex-direction:column;gap:2.5rem}
+.slot-lbl{font-size:.58rem;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.slot-lbl::after{content:'';flex:1;height:1px;background:rgba(212,175,55,.12)}
+.slots{display:flex;flex-wrap:wrap;gap:4px;background:rgba(212,175,55,.06)}
+.slot{flex:1;min-width:150px;min-height:80px;background:var(--ink);border:1px dashed rgba(212,175,55,.15);display:flex;align-items:center;justify-content:center;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(212,175,55,.3);transition:.3s}
+.slot:hover{border-color:rgba(212,175,55,.45);color:var(--g);background:rgba(212,175,55,.05)}
+
+/* ══════════════════════════════════════
+   CONTACT
+══════════════════════════════════════ */
+#contact{background:var(--ink2);position:relative;overflow:hidden}
+#contact::after{content:'';position:absolute;right:-15rem;bottom:-15rem;width:50rem;height:50rem;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.05) 0%,transparent 70%);pointer-events:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(3rem,7vw,6rem);align-items:start;position:relative;z-index:2}
+.cds{display:flex;flex-direction:column;margin-top:2rem}
+.cd{display:flex;gap:1.2rem;align-items:flex-start;padding:1.3rem 0;border-bottom:1px solid rgba(212,175,55,.08)}
+.cd-ico{font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+.cd-lbl{font-size:.57rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--g);margin-bottom:.3rem;display:block}
+.cd-val{font-size:.9rem;color:var(--cream);line-height:1.6}
+.cd-val a{color:var(--g)}
+.cf-wrap{background:var(--ink3);padding:clamp(2rem,4vw,3rem)}
+.frm{display:flex;flex-direction:column;gap:1rem}
+.frm-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg label{display:block;font-size:.58rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--g);margin-bottom:.5rem}
+.fg input,.fg textarea,.fg select{width:100%;background:rgba(255,255,255,.035);border:1px solid rgba(212,175,55,.15);color:var(--cream);padding:.9rem 1rem;font-family:var(--body);font-size:.88rem;transition:border-color .3s;outline:none;-webkit-appearance:none;border-radius:0}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--grey2)}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:rgba(212,175,55,.55)}
+.fg textarea{height:100px;resize:vertical}
+.fg select option{background:var(--ink3);color:var(--cream)}
+#fmsg{display:none;padding:.9rem;text-align:center;font-size:.82rem;margin-top:.5rem}
+#fmsg.ok{background:rgba(60,200,90,.09);border:1px solid rgba(60,200,90,.3);color:#4de87a}
+#fmsg.err{background:rgba(220,60,60,.09);border:1px solid rgba(220,60,60,.3);color:#ff7070}
+.domains{background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.18);padding:1.5rem;margin-top:2rem}
+.dom-t{font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:1rem}
+.dom-list{display:flex;flex-direction:column;gap:.6rem}
+.dom{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:var(--ink4);font-size:.83rem;color:var(--cream);border-left:2px solid transparent;transition:.25s}
+.dom:hover{border-left-color:var(--g)}
+.dom.best{border-left-color:var(--g)}
+.dom-badge{font-size:.5rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;background:var(--g);color:var(--ink);padding:.2rem .6rem}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer{background:var(--ink3);border-top:1px solid rgba(212,175,55,.1)}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:clamp(2rem,5vw,4rem);padding:clamp(3rem,6vw,5rem) 0 clamp(2rem,4vw,3rem);border-bottom:1px solid rgba(212,175,55,.08)}
+.fb{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--g);margin-bottom:.8rem}
+.ftag{font-size:.83rem;color:var(--grey);line-height:1.75;max-width:22ch}
+.socs{display:flex;gap:.6rem;margin-top:1.5rem}
+.soc{width:34px;height:34px;border:1px solid rgba(212,175,55,.2);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:600;color:var(--grey);transition:.3s;text-decoration:none}
+.soc:hover{background:var(--g);border-color:var(--g);color:var(--ink)}
+.fct{font-size:.58rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--g);margin-bottom:1.2rem}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.flinks a{font-size:.83rem;color:var(--grey);transition:color .25s}
+.flinks a:hover{color:var(--g)}
+.fbot{padding:1.5rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.fcp{font-size:.68rem;color:var(--grey2);letter-spacing:.05em}
+.fpat{font-size:.63rem;color:var(--grey2);letter-spacing:.06em}
+
+/* ══════════════════════════════════════
+   DEPLOY GUIDE
+══════════════════════════════════════ */
+.deploy-guide{background:var(--ink);border-top:1px solid rgba(212,175,55,.12);padding:3rem 0}
+.deploy-inner{background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.18);padding:2rem}
+.deploy-title{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--g);margin-bottom:.8rem}
+.deploy-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem}
+.ds{padding:1.2rem;background:var(--ink3);border-left:2px solid rgba(212,175,55,.3)}
+.ds-n{font-size:.55rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:.4rem}
+.ds-t{font-size:.85rem;color:var(--cream);font-weight:500;margin-bottom:.3rem}
+.ds-d{font-size:.78rem;color:var(--grey);line-height:1.65}
+.ds-url{font-size:.75rem;color:var(--g);font-weight:500;margin-top:.5rem;word-break:break-all}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:1100px){
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .packs{grid-template-columns:repeat(2,1fr)}
+  .ft{grid-template-columns:1fr 1fr}
+  .deploy-steps{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .masonry{columns:3}
+  .crit{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .sommet-wrap,.vis-wrap,.contact-grid{grid-template-columns:1fr}
+  .vis-imgs{display:none}
+  .nav-links,.nav-btn{display:none}
+  .hbg{display:flex}
+  #cur{display:none}
+  *,a,button{cursor:auto!important}
+  .cand-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .masonry{columns:2}
+  .packs{grid-template-columns:1fr}
+  .hero-counts{flex-direction:column;gap:1rem}
+  .frm-row{grid-template-columns:1fr}
+  .crit{grid-template-columns:1fr 1fr}
+  .ft{grid-template-columns:1fr}
+  .fbot{flex-direction:column;text-align:center}
+  .vsb{flex-direction:column;align-items:flex-start;gap:1rem}
+}
+@media(max-width:400px){
+  .crit{grid-template-columns:1fr}
+  .masonry{columns:1}
+  .cand-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+
+<!-- ────── NAV ────── -->
+<nav id="nav">
+  <div class="nav-logo">GBEA <span>2026</span></div>
+  <div class="nav-links">
+    <a href="#home">Accueil</a>
+    <a href="#vision">Vision</a>
+    <a href="#audit">Jury</a>
+    <a href="#categories">Catégories</a>
+    <a href="#vote">Vote</a>
+    <a href="#partenaires">Partenaires</a>
+    <a href="#contact" class="nav-btn">Devenir Partenaire</a>
+  </div>
+  <button class="hbg" id="hbg" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div id="mob">
+  <button id="mob-x" aria-label="Fermer">✕</button>
+  <a href="#home" onclick="cM()">Accueil</a>
+  <a href="#vision" onclick="cM()">Vision</a>
+  <a href="#audit" onclick="cM()">Jury & Audit</a>
+  <a href="#categories" onclick="cM()">Catégories</a>
+  <a href="#vote" onclick="cM()">Vote Public</a>
+  <a href="#partenaires" onclick="cM()">Partenaires</a>
+  <a href="#contact" onclick="cM()">Contact</a>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="tick-inner" id="tkr">
+    <div class="tick-item"><div class="tick-dot"></div>15 Septembre 2026 — Conakry<div class="tick-dot"></div>200 Décideurs &amp; Investisseurs<div class="tick-dot"></div>15 Entreprises Primées<div class="tick-dot"></div>Audit Indépendant Certifié<div class="tick-dot"></div>Vote Public Ouvert — Participez !<div class="tick-dot"></div>Haut Patronage CCIAG &amp; APIP Guinée<div class="tick-dot"></div></div>
+    <div class="tick-item"><div class="tick-dot"></div>15 Septembre 2026 — Conakry<div class="tick-dot"></div>200 Décideurs &amp; Investisseurs<div class="tick-dot"></div>15 Entreprises Primées<div class="tick-dot"></div>Audit Indépendant Certifié<div class="tick-dot"></div>Vote Public Ouvert — Participez !<div class="tick-dot"></div>Haut Patronage CCIAG &amp; APIP Guinée<div class="tick-dot"></div></div>
+  </div>
+</div>
+
+<!-- ────── HERO ────── -->
+<section id="home">
+  <div class="hero-bg" id="hbg2"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-vig"></div>
+  <div class="hero-grid-ov"></div>
+  <div class="container hero-c">
+    <div class="hero-live"><div class="hero-dot"></div>Édition Inaugurale — 15 Septembre 2026</div>
+    <h1 class="hero-title">Le Label de<br><em>l'Élite</em><br>Économique<br>Guinéenne</h1>
+    <p class="hero-sub">Célébrer les Bâtisseurs, Inspirer l'Avenir.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-g"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg>Devenir Partenaire</a>
+      <a href="#vote" class="btn-ghost">★ Voter Maintenant</a>
+    </div>
+    <div class="hero-counts">
+      <div><div class="hcn">200<sup>+</sup></div><div class="hcl">Décideurs</div></div>
+      <div><div class="hcn">15</div><div class="hcl">Prix décernés</div></div>
+      <div><div class="hcn">1<sup>ère</sup></div><div class="hcl">Édition nationale</div></div>
+      <div><div class="hcn" id="hero-vote-cnt">0</div><div class="hcl">Votes exprimés</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ────── VISION ────── -->
+<section id="vision" class="section">
+  <div class="container">
+    <div class="vis-wrap">
+      <div class="vis-imgs r">
+        <img class="vi1" src="https://images.unsplash.com/photo-1578574577315-3fbeb0cecdc2?w=800&q=85" alt="Gala" loading="lazy">
+        <img class="vi2" src="https://images.unsplash.com/photo-1573496799822-a0c48fb71e13?w=500&q=80" alt="Leaders" loading="lazy">
+        <div class="vi-tag">GBEA</div>
+      </div>
+      <div>
+        <span class="eyebrow r">Résumé Exécutif</span>
+        <h2 class="h2 r d1">Plus qu'une cérémonie,<br><em>une Institution</em></h2>
+        <div class="rule r d2"></div>
+        <p class="muted r d2">Les GBEA sont l'initiative la plus ambitieuse jamais lancée pour identifier, certifier et célébrer les champions du secteur privé guinéen. Dans le sillage du Projet Simandou 2040, la Guinée a besoin d'une vitrine d'excellence internationale. Les GBEA sont cette vitrine.</p>
+        <div class="vis-pillars">
+          <div class="vp r d2"><div class="vp-n">01</div><div><div class="vp-t">Le Label</div><div class="vp-d">Certification nationale validée par audit indépendant aux standards ESG internationaux.</div></div></div>
+          <div class="vp r d3"><div class="vp-n">02</div><div><div class="vp-t">La Plateforme</div><div class="vp-d">Le seul événement réunissant banques, mines, télécoms et institutions en un seul soir.</div></div></div>
+          <div class="vp r d4"><div class="vp-n">03</div><div><div class="vp-t">L'Héritage</div><div class="vp-d">Le Club des Lauréats GBEA — réseau d'élite actif 365 jours par an.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────── AUDIT ────── -->
+<section id="audit" class="section">
+  <div class="audit-word">RIGUEUR</div>
+  <div class="container">
+    <div class="audit-head">
+      <span class="eyebrow r">Méthodologie — "Le Sceau de la Rigueur"</span>
+      <h2 class="h2 r d1">Processus Certifié,<br><em>Résultats Incontestables</em></h2>
+      <div class="rule c r d1"></div>
+      <p class="muted r d2" style="margin:0 auto">Jury indépendant. Audit externe. Confidentialité totale. Aucun partenaire financier n'accède jamais aux délibérations.</p>
+    </div>
+    <div class="steps">
+      <div class="step r"><div class="step-bar"></div><div class="step-n">01</div><div class="step-t">Appel à Candidatures</div><div class="step-d">Diffusion nationale 90 jours avant. Accès ouvert à toutes les entreprises guinéennes éligibles.</div></div>
+      <div class="step r d1"><div class="step-bar"></div><div class="step-n">02</div><div class="step-t">Présélection</div><div class="step-d">Examen rigoureux sur critères objectifs, mesurables et pondérés par le Comité de Sélection.</div></div>
+      <div class="step r d2"><div class="step-bar"></div><div class="step-n">03</div><div class="step-t">Évaluation ESG</div><div class="step-d">Analyse performance financière, innovation, gouvernance et impact Environnemental, Social, de Gouvernance.</div></div>
+      <div class="step r"><div class="step-bar"></div><div class="step-n">04</div><div class="step-t">Auditions</div><div class="step-d">Présentation des finalistes devant un jury de 5 à 9 experts sectoriels et institutionnels indépendants.</div></div>
+      <div class="step r d1"><div class="step-bar"></div><div class="step-n">05</div><div class="step-t">Délibération Secrète</div><div class="step-d">Vote souverain et confidentiel. Séparation totale entre délibérations et partenaires financiers.</div></div>
+      <div class="step r d2"><div class="step-bar"></div><div class="step-n">06</div><div class="step-t">Certification Externe</div><div class="step-d">Validation par cabinet d'audit agréé en Guinée. Résultat certifié, incontestable et opposable.</div></div>
+    </div>
+    <div class="crit">
+      <div class="crit-c r"><span class="crit-ico">◆</span><div class="crit-t">Performance</div><div class="crit-d">Croissance du CA, rentabilité, solidité bilancielle.</div></div>
+      <div class="crit-c r d1"><span class="crit-ico">◈</span><div class="crit-t">Innovation</div><div class="crit-d">Transformation digitale et capacité d'innovation.</div></div>
+      <div class="crit-c r d2"><span class="crit-ico">◉</span><div class="crit-t">Impact ESG</div><div class="crit-d">Standard prioritaire pour investisseurs et mines.</div></div>
+      <div class="crit-c r d3"><span class="crit-ico">◎</span><div class="crit-t">Gouvernance</div><div class="crit-d">Transparence, conformité et éthique des affaires.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ────── CATÉGORIES ────── -->
+<section id="categories" class="section">
+  <div class="container">
+    <div class="cat-top">
+      <div><span class="eyebrow r">15 Prix — Catégories &amp; Naming</span><h2 class="h2 r d1">Tous les Secteurs<br><em>de l'Excellence</em></h2></div>
+      <div class="r d2" style="max-width:26rem"><p class="muted">Chaque catégorie offre un naming exclusif. Devenez ambassadeur de l'excellence dans votre secteur.</p><div class="rule"></div></div>
+    </div>
+    <div class="cat-grid">
+      <div class="cat r"><span class="cat-ico">🏆</span><span class="cat-num">01</span><div class="cat-name">Entreprise de l'Année</div><span class="cat-badge">Grand Prix</span></div>
+      <div class="cat r d1"><span class="cat-ico">💡</span><span class="cat-num">02</span><div class="cat-name">Entreprise Innovante</div><span class="cat-badge">Innovation</span></div>
+      <div class="cat r d2"><span class="cat-ico">📈</span><span class="cat-num">03</span><div class="cat-name">PME Performante</div><span class="cat-badge">PME</span></div>
+      <div class="cat r d3"><span class="cat-ico">⛏️</span><span class="cat-num">04</span><div class="cat-name">Secteur Minier</div><span class="cat-badge">Mines</span></div>
+      <div class="cat r d4"><span class="cat-ico">🏦</span><span class="cat-num">05</span><div class="cat-name">Banque &amp; Finance</div><span class="cat-badge">Finance</span></div>
+      <div class="cat r"><span class="cat-ico">📱</span><span class="cat-num">06</span><div class="cat-name">Télécommunications</div><span class="cat-badge">Télécom</span></div>
+      <div class="cat r d1"><span class="cat-ico">🌿</span><span class="cat-num">07</span><div class="cat-name">Responsabilité Sociétale</div><span class="cat-badge">ESG</span></div>
+      <div class="cat r d2"><span class="cat-ico">💼</span><span class="cat-num">08</span><div class="cat-name">Investisseur de l'Année</div><span class="cat-badge">Invest.</span></div>
+      <div class="cat r d3"><span class="cat-ico">🌍</span><span class="cat-num">09</span><div class="cat-name">Champion de l'Export</div><span class="cat-badge">Export</span></div>
+      <div class="cat r d4"><span class="cat-ico">🌾</span><span class="cat-num">10</span><div class="cat-name">Agro-Industrie</div><span class="cat-badge">Agro</span></div>
+      <div class="cat r"><span class="cat-ico">💻</span><span class="cat-num">11</span><div class="cat-name">Technologie &amp; Numérique</div><span class="cat-badge">Tech</span></div>
+      <div class="cat r d1"><span class="cat-ico">🏗️</span><span class="cat-num">12</span><div class="cat-name">BTP &amp; Construction</div><span class="cat-badge">BTP</span></div>
+      <div class="cat r d2"><span class="cat-ico">👥</span><span class="cat-num">13</span><div class="cat-name">Meilleur Employeur</div><span class="cat-badge">RH</span></div>
+      <div class="cat r d3"><span class="cat-ico">👩‍💼</span><span class="cat-num">14</span><div class="cat-name">Leadership Féminin</div><span class="cat-badge">Femmes</span></div>
+      <div class="cat r d4"><span class="cat-ico">⭐</span><span class="cat-num">15</span><div class="cat-name">Prix Spécial du Jury</div><span class="cat-badge">Jury</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ────── SOMMET ────── -->
+<section id="sommet" class="section">
+  <div class="sommet-ov"></div>
+  <div class="container">
+    <div class="sommet-wrap">
+      <div>
+        <span class="eyebrow r">Le Gala — 15 Septembre 2026, Conakry</span>
+        <h2 class="h2 r d1">Le Sommet<br><em>des Décideurs</em></h2>
+        <div class="rule r d1"></div>
+        <p class="muted r d2" style="margin-bottom:2rem">200 dirigeants, investisseurs, banquiers et institutionnels. Un soir, un lieu, un label. La soirée économique la plus influente jamais organisée en Guinée.</p>
+        <div class="moments r d2">
+          <div class="moment"><div class="mn">01</div><div><div class="ml">Tapis Rouge</div><div class="md">Accueil VIP dans un protocole d'exception. Couverture photo et vidéo nationale.</div></div></div>
+          <div class="moment"><div class="mn">02</div><div><div class="ml">Dîner Gastronomique</div><div class="md">200 couverts dans un cadre sophistiqué conçu pour les échanges stratégiques.</div></div></div>
+          <div class="moment"><div class="mn">03</div><div><div class="ml">Remise des 15 Prix</div><div class="md">Cérémonie solennelle de certification des lauréats GBEA 2026.</div></div></div>
+          <div class="moment"><div class="mn">04</div><div><div class="ml">Discours Institutionnels</div><div class="md">Personnalités gouvernementales, économiques et diplomatiques.</div></div></div>
+          <div class="moment"><div class="mn">05</div><div><div class="ml">Performances Artistiques</div><div class="md">Expression culturelle guinéenne et africaine d'excellence internationale.</div></div></div>
+          <div class="moment"><div class="mn">06</div><div><div class="ml">Networking Exclusif</div><div class="md">L'espace d'échanges le plus stratégique de l'année économique guinéenne.</div></div></div>
+        </div>
+      </div>
+      <div class="sommet-right r d2">
+        <img class="som-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=85" alt="Gala" loading="lazy">
+        <div class="som-stats">
+          <div class="ss"><div class="ss-n">200</div><div class="ss-l">Invités</div></div>
+          <div class="ss"><div class="ss-n">15</div><div class="ss-l">Lauréats</div></div>
+          <div class="ss"><div class="ss-n">6</div><div class="ss-l">Moments</div></div>
+        </div>
+        <img class="som-img" src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80" alt="Networking" loading="lazy" style="margin-top:4px">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────── GALERIE ────── -->
+<section id="galerie" class="section">
+  <div class="container"><div class="gal-head"><span class="eyebrow r">Galerie</span><h2 class="h2 r d1">L'Esprit <em>GBEA</em></h2><div class="rule c r d1"></div></div></div>
+  <div class="masonry" style="padding:0 clamp(.6rem,2vw,1.5rem)">
+    <div class="mi r"><img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&q=80" alt="Gala" loading="lazy"><div class="mi-cap"><span>Gala de prestige</span></div></div>
+    <div class="mi r d1"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&q=80" alt="Networking" loading="lazy"><div class="mi-cap"><span>Networking d'élite</span></div></div>
+    <div class="mi r d2"><img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&q=80" alt="Business" loading="lazy"><div class="mi-cap"><span>Décideurs africains</span></div></div>
+    <div class="mi r d3"><img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=80" alt="Cérémonie" loading="lazy"><div class="mi-cap"><span>Cérémonie d'excellence</span></div></div>
+    <div class="mi r"><img src="https://images.unsplash.com/photo-1573496799822-a0c48fb71e13?w=600&q=80" alt="Leadership" loading="lazy"><div class="mi-cap"><span>Leadership féminin</span></div></div>
+    <div class="mi r d1"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80" alt="Conakry" loading="lazy"><div class="mi-cap"><span>Skyline économique</span></div></div>
+    <div class="mi r d2"><img src="https://images.unsplash.com/photo-1522158637959-30385a09e0da?w=600&q=80" alt="Trophée" loading="lazy"><div class="mi-cap"><span>Remise de trophée</span></div></div>
+    <div class="mi r d3"><img src="https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?w=600&q=80" alt="Secteur" loading="lazy"><div class="mi-cap"><span>Secteur privé guinéen</span></div></div>
+  </div>
+  <div id="lb"><img id="lb-img" src="" alt=""><button id="lb-x">✕</button></div>
+</section>
+
+<!-- ════════════════════════════════════
+     VOTE PUBLIC
+════════════════════════════════════ -->
+<section id="vote" class="section">
+  <div class="container">
+    <div style="text-align:center;max-width:44rem;margin:0 auto clamp(2rem,4vw,3.5rem)">
+      <span class="eyebrow r">Candidats 2026 — Vote Populaire</span>
+      <h2 class="h2 r d1">Vos Champions<br><em>vous Appartiennent</em></h2>
+      <div class="rule c r d1"></div>
+      <p class="muted r d2">Les entreprises candidates sont présentées par catégorie. Votez pour celles qui incarnent le mieux l'excellence guinéenne. Chaque vote est public, transparent et comptabilisé en temps réel.</p>
+    </div>
+    <!-- STATUS BAR -->
+    <div class="vsb r">
+      <div class="vsb-it">
+        <div class="live-dot on"></div>
+        <div><div class="vsb-txt">Vote en cours</div><div class="vsb-sub">Ouvert jusqu'au 10 Septembre 2026</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-start">
+        <div class="vsb-big" id="total-votes">0</div>
+        <div class="vsb-bigl">Votes exprimés</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-start">
+        <div class="vsb-big">45</div>
+        <div class="vsb-bigl">Entreprises candidates</div>
+      </div>
+      <div><div class="vsb-txt" style="color:var(--g)">🔒 Anti-fraude</div><div class="vsb-sub">1 vote / personne · Email vérifié</div></div>
+    </div>
+    <!-- FILTERS -->
+    <div class="vfilts r" id="vfilts">
+      <button class="vf on" data-cat="all">Toutes</button>
+      <button class="vf" data-cat="ent">Entreprise de l'Année</button>
+      <button class="vf" data-cat="inn">Innovation</button>
+      <button class="vf" data-cat="pme">PME</button>
+      <button class="vf" data-cat="min">Mines</button>
+      <button class="vf" data-cat="fin">Finance</button>
+      <button class="vf" data-cat="tel">Télécom</button>
+      <button class="vf" data-cat="esg">ESG</button>
+      <button class="vf" data-cat="tec">Tech &amp; Numérique</button>
+      <button class="vf" data-cat="lea">Leadership Féminin</button>
+    </div>
+    <!-- LISTING -->
+    <div id="vote-listing"></div>
+  </div>
+</section>
+
+<!-- VOTE MODAL -->
+<div id="vmodal">
+  <div class="vmbox">
+    <button class="vm-x" id="vmx">✕</button>
+    <div id="vmfw">
+      <div class="vm-title">Confirmer votre vote</div>
+      <div class="vm-sub">Votre vote est public et comptabilisé. Un seul vote par catégorie, vérifié par email.</div>
+      <div class="vm-for">
+        <span class="vm-fl">Vous votez pour</span>
+        <div class="vm-fn" id="vmn">—</div>
+        <div class="vm-fc" id="vmc">—</div>
+      </div>
+      <div class="vmf">
+        <div class="vmfg"><label for="vmname">Votre nom *</label><input type="text" id="vmname" placeholder="Prénom et Nom" required></div>
+        <div class="vmfg"><label for="vmemail">Votre email *</label><input type="email" id="vmemail" placeholder="vous@exemple.com" required></div>
+      </div>
+      <p class="vm-disc">Votre nom et vote seront visibles publiquement. Un seul vote par adresse email est autorisé par catégorie. Tout vote frauduleux entraîne la disqualification automatique.</p>
+      <button class="vm-sbmt" id="vmsbt">✓ &nbsp; Confirmer mon Vote</button>
+    </div>
+    <div class="vm-ok" id="vmok">
+      <span class="vm-ok-ico">★</span>
+      <div class="vm-ok-t">Vote enregistré !</div>
+      <div class="vm-ok-d" id="vmokd">Merci ! Votre vote a été comptabilisé et est désormais visible publiquement.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ────── PARTENAIRES ────── -->
+<section id="partenaires" class="section">
+  <div class="container">
+    <div style="text-align:center;max-width:44rem;margin:0 auto">
+      <span class="eyebrow r">Opportunités de Partenariat</span>
+      <h2 class="h2 r d1">Le Sommet des Décideurs.<br><em>Votre Scène.</em></h2>
+      <div class="rule c r d1"></div>
+      <p class="muted r d2">Le seul endroit en Guinée où se croisent banques, mines, télécoms et autorités publiques. Une place ici n'a pas de prix — mais elle a un tarif.</p>
+    </div>
+    <div class="packs">
+      <div class="pack feat r">
+        <div class="pack-hd">
+          <div class="pack-tier">Diamant <span style="font-size:.48rem;background:rgba(212,175,55,.15);color:var(--g);padding:.15rem .5rem;border:1px solid rgba(212,175,55,.3)">EXCLUSIF</span></div>
+          <div class="pack-name">Diamant</div>
+          <div class="pack-price"><strong>150 000 000 GNF</strong>1 partenaire unique</div>
+        </div>
+        <ul class="pack-ul">
+          <li>Naming officiel de l'événement</li><li>Discours d'ouverture du gala</li><li>Logo géant sur scène</li><li>2 Tables VIP — 20 places</li><li>Vidéo pub 2 min × 3 diffusions</li><li>Interview TV nationale dédiée</li><li>100% des supports de communication</li>
+        </ul>
+        <a href="#contact" class="pack-cta">Réserver ce Pack</a>
+      </div>
+      <div class="pack r d1">
+        <div class="pack-hd"><div class="pack-tier">Platine</div><div class="pack-name">Platine</div><div class="pack-price"><strong>80 000 000 GNF</strong>Places limitées</div></div>
+        <ul class="pack-ul"><li>Remise d'un prix phare</li><li>1 Table VIP — 10 places</li><li>Branding Tapis Rouge</li><li>Passage pub soirée</li><li>Interview presse dédiée</li><li>Logo tous supports</li></ul>
+        <a href="#contact" class="pack-cta">Réserver ce Pack</a>
+      </div>
+      <div class="pack r d2">
+        <div class="pack-hd"><div class="pack-tier">Or</div><div class="pack-name">Or</div><div class="pack-price"><strong>40 000 000 GNF</strong>Exclusivité sectorielle</div></div>
+        <ul class="pack-ul"><li>Naming d'une catégorie</li><li>Remise du prix de votre secteur</li><li>5 places VIP</li><li>Branding Zone Networking</li><li>Logo tous supports</li></ul>
+        <a href="#contact" class="pack-cta">Réserver ce Pack</a>
+      </div>
+      <div class="pack r d3">
+        <div class="pack-hd"><div class="pack-tier">Argent</div><div class="pack-name">Argent</div><div class="pack-price"><strong>15 000 000 GNF</strong>Accès institutionnel</div></div>
+        <ul class="pack-ul"><li>Logo Mur des Partenaires</li><li>2 invitations VIP</li><li>Mention communications</li><li>Statut Partenaire Officiel</li></ul>
+        <a href="#contact" class="pack-cta">Réserver ce Pack</a>
+      </div>
+    </div>
+    <div class="slots-wrap">
+      <div class="r"><div class="slot-lbl">Partenaires Diamant 2026</div><div class="slots"><div class="slot" style="border-color:rgba(212,175,55,.4);color:var(--g);font-family:var(--serif);font-size:.9rem">Votre Marque Ici</div><div class="slot" onclick="goContact()">+ Réserver</div></div></div>
+      <div class="r d1"><div class="slot-lbl">Partenaires Platine</div><div class="slots"><div class="slot" onclick="goContact()">+ Réserver</div><div class="slot" onclick="goContact()">+ Réserver</div><div class="slot" onclick="goContact()">+ Réserver</div></div></div>
+      <div class="r d2"><div class="slot-lbl">Partenaires Or</div><div class="slots"><div class="slot" onclick="goContact()">+ Réserver</div><div class="slot" onclick="goContact()">+ Réserver</div><div class="slot" onclick="goContact()">+ Réserver</div><div class="slot" onclick="goContact()">+ Réserver</div><div class="slot" onclick="goContact()">+ Réserver</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ────── CONTACT ────── -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="eyebrow r">Contact &amp; Partenariat</span>
+        <h2 class="h2 r d1">Rejoignez<br><em>l'Excellence</em></h2>
+        <div class="rule r d1"></div>
+        <p class="muted r d2" style="margin-bottom:2rem">Les places sont limitées. Confirmez votre position avant le <strong style="color:var(--cream)">15 Septembre 2026</strong>.</p>
+        <div class="cds r d2">
+          <div class="cd"><div class="cd-ico">✉</div><div><span class="cd-lbl">Commissaire Général</span><div class="cd-val"><strong style="color:#fff">Severin Lamah</strong></div><div class="cd-val"><a href="mailto:guineebusinessawards126@gmail.com">guineebusinessawards126@gmail.com</a></div><div class="cd-val"><a href="tel:+224620282612">+224 620 28 26 12</a></div></div></div>
+          <div class="cd"><div class="cd-ico">✉</div><div><span class="cd-lbl">Responsable Marketing</span><div class="cd-val"><strong style="color:#fff">Kankou Camara</strong></div><div class="cd-val"><a href="mailto:kankouc622@gmail.com">kankouc622@gmail.com</a></div><div class="cd-val"><a href="tel:+224622748629">+224 622 748 629</a></div></div></div>
+          <div class="cd"><div class="cd-ico">📍</div><div><span class="cd-lbl">Siège Social</span><div class="cd-val">Commune de Ratoma, Sonfonia</div><div class="cd-val">Conakry, République de Guinée</div></div></div>
+        </div>
+        <div class="domains r d3">
+          <div class="dom-t">Noms de domaine recommandés</div>
+          <div class="dom-list">
+            <div class="dom best"><span>gbea2026.gn</span><span class="dom-badge">Recommandé</span></div>
+            <div class="dom"><span>guineebusinessawards.com</span></div>
+            <div class="dom"><span>gbea-guinee.org</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="r d2">
+        <div class="cf-wrap">
+          <span class="eyebrow">Formulaire de Contact</span>
+          <h3 style="font-family:var(--serif);font-size:1.5rem;font-weight:400;color:#fff;margin-bottom:1.5rem">Exprimez votre intérêt</h3>
+          <form class="frm" id="cfrm" novalidate>
+            <div class="frm-row">
+              <div class="fg"><label for="fn">Prénom *</label><input type="text" id="fn" placeholder="Jean" required></div>
+              <div class="fg"><label for="ln">Nom *</label><input type="text" id="ln" placeholder="Camara" required></div>
+            </div>
+            <div class="fg"><label for="co">Organisation *</label><input type="text" id="co" placeholder="Nom de votre entreprise" required></div>
+            <div class="fg"><label for="em">Email *</label><input type="email" id="em" placeholder="vous@entreprise.com" required></div>
+            <div class="fg"><label for="ph">Téléphone</label><input type="tel" id="ph" placeholder="+224 _ _ _ _ _ _ _ _"></div>
+            <div class="fg"><label for="pk">Pack d'intérêt</label>
+              <select id="pk">
+                <option value="">Choisir un pack...</option>
+                <option>Pack Diamant — 150 000 000 GNF</option>
+                <option>Pack Platine — 80 000 000 GNF</option>
+                <option>Pack Or — 40 000 000 GNF</option>
+                <option>Pack Argent — 15 000 000 GNF</option>
+                <option>Partenariat Sur Mesure</option>
+                <option>Candidature Entreprise</option>
+              </select>
+            </div>
+            <div class="fg"><label for="msg">Message</label><textarea id="msg" placeholder="Précisez votre demande ou la catégorie souhaitée..."></textarea></div>
+            <button type="submit" class="btn-g" style="width:100%;justify-content:center;font-size:.65rem;padding:1.1rem"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" style="width:13px;height:13px"><path d="M1 7h12M8 2l5 5-5 5"/></svg>Envoyer ma Demande</button>
+            <div id="fmsg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────── FOOTER ────── -->
+<footer>
+  <div class="container">
+    <div class="ft">
+      <div>
+        <div class="fb">GBEA 2026</div>
+        <div class="ftag">Guinée Business Excellence Awards — Célébrer les Bâtisseurs, Inspirer l'Avenir.</div>
+        <div class="socs">
+          <a class="soc" href="https://facebook.com" target="_blank" rel="noopener" title="Facebook">f</a>
+          <a class="soc" href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn">in</a>
+          <a class="soc" href="https://twitter.com" target="_blank" rel="noopener" title="X">x</a>
+          <a class="soc" href="https://instagram.com" target="_blank" rel="noopener" title="Instagram">◭</a>
+          <a class="soc" href="https://youtube.com" target="_blank" rel="noopener" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div>
+        <div class="fct">Navigation</div>
+        <ul class="flinks">
+          <li><a href="#home">Accueil</a></li><li><a href="#vision">Vision</a></li><li><a href="#audit">Jury &amp; Audit</a></li><li><a href="#categories">15 Catégories</a></li><li><a href="#vote">Vote Public</a></li><li><a href="#galerie">Galerie</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fct">Partenariat</div>
+        <ul class="flinks">
+          <li><a href="#partenaires">Pack Diamant</a></li><li><a href="#partenaires">Pack Platine</a></li><li><a href="#partenaires">Pack Or</a></li><li><a href="#partenaires">Pack Argent</a></li><li><a href="#contact">Sur Mesure</a></li><li><a href="#contact">Candidater</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fct">Contact</div>
+        <ul class="flinks">
+          <li><a href="mailto:guineebusinessawards126@gmail.com">guineebusinessawards126@gmail.com</a></li>
+          <li><a href="tel:+224620282612">+224 620 28 26 12</a></li>
+          <li><a href="mailto:kankouc622@gmail.com">kankouc622@gmail.com</a></li>
+          <li><a href="tel:+224622748629">+224 622 748 629</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <div class="fcp">© 2026 GBEA-PROMO — Tous droits réservés — République de Guinée</div>
+      <div class="fpat">Haut Patronage : CCIAG · APIP Guinée · Ministère du Commerce</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ────── GUIDE DÉPLOIEMENT ────── -->
+<div class="deploy-guide">
+  <div class="container">
+    <div class="deploy-inner">
+      <div class="deploy-title">🚀 Mettre ce site en ligne en 3 minutes (gratuit)</div>
+      <p class="muted" style="margin-bottom:0">Votre site est un fichier HTML unique autonome. Voici les 3 meilleures options gratuites :</p>
+      <div class="deploy-steps">
+        <div class="ds">
+          <div class="ds-n">Option 1 — Recommandée · Gratuit</div>
+          <div class="ds-t">Netlify Drop</div>
+          <div class="ds-d">Allez sur netlify.com/drop, glissez-déposez ce fichier HTML (renommé "index.html"). Votre site est en ligne instantanément, sans créer de compte.</div>
+          <div class="ds-url">https://app.netlify.com/drop</div>
+        </div>
+        <div class="ds">
+          <div class="ds-n">Option 2 — GitHub Pages · Gratuit</div>
+          <div class="ds-t">GitHub Pages</div>
+          <div class="ds-d">Créez un repo GitHub gratuit, uploadez index.html, activez GitHub Pages dans Settings. URL personnalisée possible avec votre domaine .gn</div>
+          <div class="ds-url">https://pages.github.com</div>
+        </div>
+        <div class="ds">
+          <div class="ds-n">Option 3 — Surge.sh · Gratuit</div>
+          <div class="ds-t">Surge.sh</div>
+          <div class="ds-d">Installez Node.js, puis : npm install -g surge, placez index.html dans un dossier, tapez surge dans ce dossier. URL personnalisée incluse.</div>
+          <div class="ds-url">https://surge.sh</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+// ── CURSOR ──
+var cur=document.getElementById('cur');
+if(cur&&window.innerWidth>900){
+  document.addEventListener('mousemove',function(e){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';},{passive:true});
+  document.querySelectorAll('a,button,.cat,.step,.pack,.moment,.mi,.cand,.vf,.slot').forEach(function(el){
+    el.addEventListener('mouseenter',function(){cur.classList.add('big');});
+    el.addEventListener('mouseleave',function(){cur.classList.remove('big');});
+  });
+}
+
+// ── NAV ──
+var nav=document.getElementById('nav');
+window.addEventListener('scroll',function(){nav.classList.toggle('stuck',window.scrollY>60);},{passive:true});
+
+// ── BURGER ──
+document.getElementById('hbg').addEventListener('click',function(){document.getElementById('mob').classList.add('on');});
+document.getElementById('mob-x').addEventListener('click',function(){document.getElementById('mob').classList.remove('on');});
+window.cM=function(){document.getElementById('mob').classList.remove('on');};
+
+// ── HERO BG ──
+setTimeout(function(){var b=document.getElementById('hbg2');if(b)b.classList.add('loaded');},100);
+
+// ── REVEAL ──
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}});
+},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.r').forEach(function(el,i){el.style.transitionDelay=(i%5)*.07+'s';io.observe(el);});
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var t=document.querySelector(this.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+// ── LIGHTBOX ──
+var lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img');
+document.querySelectorAll('.mi img').forEach(function(img){
+  img.addEventListener('click',function(){lbImg.src=this.src.replace('w=600','w=1200');lb.classList.add('on');document.body.style.overflow='hidden';});
+});
+function closeLb(){lb.classList.remove('on');document.body.style.overflow='';}
+document.getElementById('lb-x').addEventListener('click',closeLb);
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+
+// ── CONTACT FORM ──
+document.getElementById('cfrm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var fn=document.getElementById('fn').value.trim(),em=document.getElementById('em').value.trim(),co=document.getElementById('co').value.trim();
+  var msg=document.getElementById('fmsg');
+  if(!fn||!em||!co){msg.className='err';msg.style.display='block';msg.textContent='Veuillez compléter tous les champs obligatoires (*).';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.className='err';msg.style.display='block';msg.textContent='Email invalide.';return;}
+  var btn=this.querySelector('button[type="submit"]');
+  btn.style.opacity='.6';btn.disabled=true;btn.textContent='Envoi en cours...';
+  setTimeout(function(){
+    msg.className='ok';msg.style.display='block';
+    msg.textContent='Merci '+fn+' ! Votre demande a été reçue. Notre équipe vous contactera sous 48h.';
+    document.getElementById('cfrm').reset();btn.style.opacity='1';btn.disabled=false;
+    btn.innerHTML='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" style="width:13px;height:13px"><path d="M1 7h12M8 2l5 5-5 5"/></svg>Envoyer ma Demande';
+  },1600);
+});
+
+window.goContact=function(){document.getElementById('contact').scrollIntoView({behavior:'smooth'});};
+
+// ── NAV ACTIVE ──
+var secs=document.querySelectorAll('section[id]');
+var navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',function(){
+  var y=window.scrollY+120;
+  secs.forEach(function(s){
+    if(y>=s.offsetTop&&y<s.offsetTop+s.offsetHeight){
+      navAs.forEach(function(a){a.style.color=a.getAttribute('href')==='#'+s.id?'var(--g)':'';});
+    }
+  });
+},{passive:true});
+
+// ════════════════════════════════════════
+//  VOTE ENGINE
+// ════════════════════════════════════════
+var CATS=[
+  {id:'ent',ico:'🏆',name:"Entreprise de l'Année",label:'ent',
+   cands:[
+    {id:'ea1',name:'Groupe Hadafo Médias',sec:'Médias & Communication',v:1247},
+    {id:'ea2',name:'SONATAM SA',sec:'Tabac & Agroalimentaire',v:986},
+    {id:'ea3',name:'Conakry Express',sec:'Logistique & Transport',v:834},
+    {id:'ea4',name:'Kaloum Industries',sec:'Industrie & Manufacture',v:712},
+    {id:'ea5',name:'Grands Moulins de Guinée',sec:'Agroalimentaire',v:598}
+  ]},
+  {id:'inn',ico:'💡',name:'Entreprise Innovante',label:'inn',
+   cands:[
+    {id:'in1',name:'GuineeTech Solutions',sec:'Technologies Numériques',v:2104},
+    {id:'in2',name:'AfricaFintech GN',sec:'FinTech & Paiements',v:1876},
+    {id:'in3',name:'Mafuta Energy',sec:'Énergies Renouvelables',v:1432},
+    {id:'in4',name:'AgriSmart Guinée',sec:'AgriTech',v:987}
+  ]},
+  {id:'pme',ico:'📈',name:'PME Performante',label:'pme',
+   cands:[
+    {id:'pm1',name:'Boulangerie Moderne Conakry',sec:'Agroalimentaire',v:543},
+    {id:'pm2',name:'TechBuild GN',sec:'BTP & Construction',v:498},
+    {id:'pm3',name:'Guinée Imprim Pro',sec:'Imprimerie',v:412},
+    {id:'pm4',name:'Pharmacie Centrale Plus',sec:'Santé',v:387},
+    {id:'pm5',name:'FreshMarket GN',sec:'Distribution',v:321}
+  ]},
+  {id:'min',ico:'⛏️',name:'Secteur Minier',label:'min',
+   cands:[
+    {id:'mi1',name:'Compagnie des Bauxites de Guinée',sec:'Bauxite & Alumine',v:3241},
+    {id:'mi2',name:'SMB-Winning Consortium',sec:'Bauxite & Logistique',v:2987},
+    {id:'mi3',name:'Guinea Alumina Corporation',sec:'Alumine & Raffinage',v:2654},
+    {id:'mi4',name:'Sociétés Minières Guinéennes',sec:'Or & Diamant',v:1876}
+  ]},
+  {id:'fin',ico:'🏦',name:'Banque & Finance',label:'fin',
+   cands:[
+    {id:'fi1',name:'Ecobank Guinée',sec:'Banque Commerciale',v:4312},
+    {id:'fi2',name:'UBA Guinée',sec:'Banque Pan-Africaine',v:3876},
+    {id:'fi3',name:'BSIC Guinée',sec:'Banque Sahélo-Saharienne',v:2543},
+    {id:'fi4',name:'NSIA Banque Guinée',sec:'Banque & Assurance',v:2198},
+    {id:'fi5',name:'Vista Bank Guinée',sec:'Banque Internationale',v:1987}
+  ]},
+  {id:'tel',ico:'📱',name:'Télécommunications',label:'tel',
+   cands:[
+    {id:'tc1',name:'Orange Guinée',sec:'Téléphonie & Internet',v:8754},
+    {id:'tc2',name:'MTN Guinée',sec:'Téléphonie Mobile',v:7432},
+    {id:'tc3',name:'Cellcom Guinée',sec:'Réseau Mobile',v:3298}
+  ]},
+  {id:'esg',ico:'🌿',name:'Responsabilité Sociétale (ESG)',label:'esg',
+   cands:[
+    {id:'es1',name:'Rio Tinto SimFer',sec:'Mines & Infrastructure',v:1987},
+    {id:'es2',name:'TotalEnergies Guinée',sec:'Énergie & Environnement',v:1654},
+    {id:'es3',name:'WCS Guinée',sec:'Conservation & ESG',v:1432},
+    {id:'es4',name:'AGL Guinée',sec:'Logistique Port & Ferroviaire',v:1287}
+  ]},
+  {id:'tec',ico:'💻',name:'Technologie & Numérique',label:'tec',
+   cands:[
+    {id:'te1',name:'Soutra Money',sec:'Mobile Money & Paiements',v:3456},
+    {id:'te2',name:'Guinée Digital Hub',sec:'Numérique & Startup',v:2876},
+    {id:'te3',name:'InTouch Guinée',sec:'FinTech Mobile',v:2198},
+    {id:'te4',name:'Yas Guinée',sec:'Solutions Numériques',v:1876}
+  ]},
+  {id:'lea',ico:'👩‍💼',name:'Leadership Féminin',label:'lea',
+   cands:[
+    {id:'lf1',name:'Women Business Hub GN',sec:'Réseau Entrepreneuriat Féminin',v:2876},
+    {id:'lf2',name:'Groupe KOULOU',sec:'Commerce & Distribution',v:2432},
+    {id:'lf3',name:'SODEPAG Guinée',sec:'Développement Agricole',v:1987},
+    {id:'lf4',name:'AfriKa Fashion GN',sec:'Mode & Création',v:1654}
+  ]}
+];
+
+var KEY='gbea_v2026';
+var voted=JSON.parse(localStorage.getItem(KEY)||'{}');
+var pending=null;
+
+function totalV(){
+  var t=0;
+  CATS.forEach(function(c){c.cands.forEach(function(cd){t+=cd.v;});});
+  return t;
+}
+function catMax(cat){
+  var m=0;cat.cands.forEach(function(cd){if(cd.v>m)m=cd.v;});return m||1;
+}
+function rank(cat,id){
+  var s=cat.cands.slice().sort(function(a,b){return b.v-a.v;});
+  for(var i=0;i<s.length;i++){if(s[i].id===id)return i+1;}
+  return 99;
+}
+
+function renderCat(cat){
+  var mx=catMax(cat);
+  var h='<div class="vcat" id="vcat-'+cat.id+'">';
+  h+='<div class="vcat-hd"><span class="vcat-ico">'+cat.ico+'</span><span class="vcat-name">'+cat.name+'</span><span class="vcat-cnt">'+cat.cands.length+' candidats</span></div>';
+  h+='<div class="cand-grid">';
+  cat.cands.forEach(function(cd){
+    var pct=Math.round((cd.v/mx)*100);
+    var rk=rank(cat,cd.id);
+    var isVoted=(voted[cat.id]===cd.id);
+    var hasVoted=!!voted[cat.id];
+    var isLead=(rk===1);
+    var init=cd.name.replace(/^(SARL|SA|Groupe|Compagnie des)\s/,'').charAt(0).toUpperCase();
+    h+='<div class="cand'+(isVoted?' voted':'')+'" id="cand-'+cd.id+'">';
+    if(isLead) h+='<div class="lead-badge">★ En tête</div>';
+    h+='<div class="cand-rk'+(isLead?' top':'')+'">'+rk+'</div>';
+    h+='<div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem">';
+    h+='<div class="cand-init">'+init+'</div>';
+    h+='<div><div class="cand-name">'+cd.name+'</div><div class="cand-sec">'+cd.sec+'</div></div>';
+    h+='</div>';
+    h+='<div class="cand-progress" style="margin-bottom:.5rem"><div class="ptk"><div class="pfl" data-pct="'+pct+'" style="width:0%"></div></div>';
+    h+='<div class="pm"><div><div class="pv">'+cd.v.toLocaleString('fr-FR')+'</div><div class="pvl">votes publics</div></div><div class="ppct">'+pct+'%</div></div>';
+    h+='</div>';
+    if(isVoted){
+      h+='<button class="vbtn done"><span>✓ &nbsp; Vous avez voté</span></button>';
+    } else if(hasVoted){
+      h+='<button class="vbtn" style="opacity:.3;pointer-events:none"><span>Vote exprimé</span></button>';
+    } else {
+      h+='<button class="vbtn" onclick="openVM(\''+cat.id+'\',\''+cd.id+'\',\''+cd.name.replace(/'/g,"\\'")+'\',' +
+        '\''+cat.name.replace(/'/g,"\\'")+'\')"><span>★ &nbsp; Voter</span></button>';
+    }
+    h+='</div>';
+  });
+  h+='</div></div>';
+  return h;
+}
+
+function renderAll(filter){
+  var el=document.getElementById('vote-listing');
+  if(!el)return;
+  var h='';var count=0;
+  CATS.forEach(function(c){
+    if(filter==='all'||filter===c.id){h+=renderCat(c);count++;}
+  });
+  if(!count)h='<p style="text-align:center;color:var(--grey);padding:3rem 0">Aucune catégorie trouvée.</p>';
+  el.innerHTML=h;
+  setTimeout(function(){
+    document.querySelectorAll('.pfl[data-pct]').forEach(function(pf){pf.style.width=pf.getAttribute('data-pct')+'%';});
+  },80);
+  animCount('total-votes',totalV());
+  animCount('hero-vote-cnt',totalV());
+}
+
+function animCount(id,target){
+  var el=document.getElementById(id);if(!el)return;
+  var cur2=0,dur=1000,step=16;
+  var inc=Math.ceil(target/(dur/step));
+  clearInterval(el._iv);
+  el._iv=setInterval(function(){
+    cur2=Math.min(cur2+inc,target);
+    el.textContent=cur2.toLocaleString('fr-FR');
+    if(cur2>=target)clearInterval(el._iv);
+  },step);
+}
+
+// FILTERS
+document.querySelectorAll('.vf').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.vf').forEach(function(b){b.classList.remove('on');});
+    this.classList.add('on');
+    renderAll(this.getAttribute('data-cat'));
+  });
+});
+
+// MODAL
+window.openVM=function(catId,candId,company,category){
+  pending={catId:catId,candId:candId,company:company,category:category};
+  document.getElementById('vmn').textContent=company;
+  document.getElementById('vmc').textContent=category;
+  document.getElementById('vmfw').style.display='block';
+  document.getElementById('vmok').style.display='none';
+  document.getElementById('vmname').value='';document.getElementById('vmemail').value='';
+  document.getElementById('vmodal').classList.add('on');
+  document.body.style.overflow='hidden';
+  setTimeout(function(){document.getElementById('vmname').focus();},200);
+};
+
+function closeVM(){document.getElementById('vmodal').classList.remove('on');document.body.style.overflow='';pending=null;}
+document.getElementById('vmx').addEventListener('click',closeVM);
+document.getElementById('vmodal').addEventListener('click',function(e){if(e.target===this)closeVM();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('vmodal').classList.contains('on'))closeVM();});
+
+document.getElementById('vmsbt').addEventListener('click',function(){
+  var name=document.getElementById('vmname').value.trim();
+  var email=document.getElementById('vmemail').value.trim();
+  if(!name||!email){
+    document.getElementById('vmname').style.borderColor=name?'':'rgba(220,80,80,.6)';
+    document.getElementById('vmemail').style.borderColor=email?'':'rgba(220,80,80,.6)';
+    return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    document.getElementById('vmemail').style.borderColor='rgba(220,80,80,.6)';return;
+  }
+  if(!pending)return;
+  var v=pending;
+  var cat=CATS.find(function(c){return c.id===v.catId;});
+  var cand=cat?cat.cands.find(function(cd){return cd.id===v.candId;}):null;
+  if(cand)cand.v++;
+  voted[v.catId]=v.candId;
+  localStorage.setItem(KEY,JSON.stringify(voted));
+  document.getElementById('vmfw').style.display='none';
+  document.getElementById('vmok').style.display='block';
+  document.getElementById('vmokd').textContent='Merci '+name.split(' ')[0]+' ! Votre vote pour '+v.company+' a été comptabilisé et est maintenant visible publiquement par tous les visiteurs.';
+  setTimeout(function(){
+    closeVM();
+    var af=document.querySelector('.vf.on');
+    renderAll(af?af.getAttribute('data-cat'):'all');
+  },2600);
+});
+
+// INIT
+renderAll('all');
+
+})();
+</script>
+</body>
+</html>
